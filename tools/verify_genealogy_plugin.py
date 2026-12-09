@@ -169,7 +169,7 @@ def manifest_errors(manifest, target, schema):
     if not isinstance(manifest.get("description"), str) or not manifest["description"].strip():
         errors.append("plugin manifest: description missing")
     for key in ("homepage", "repository"):
-        if manifest.get(key) != "https://github.com/ilya-yarets/genealogy-skills":
+        if manifest.get(key) != "https://github.com/ilya-yarats/genealogy-skills":
             errors.append("plugin manifest: incorrect public project URL")
     if target == "openai":
         extensions = manifest.get("extensions")
@@ -203,7 +203,7 @@ def manifest_errors(manifest, target, schema):
         if not isinstance(prompts, list) or len(prompts) > 3 or any(not isinstance(x, str) or not x.strip() or len(x) > 128 or "@" in x for x in prompts):
             errors.append("OpenAI interface: invalid starter prompts")
         for key in ("websiteURL", "supportURL"):
-            if key in interface and interface[key] not in {"https://github.com/ilya-yarets/genealogy-skills", "https://github.com/ilya-yarets/genealogy-skills/issues"}:
+            if key in interface and interface[key] not in {"https://github.com/ilya-yarats/genealogy-skills", "https://github.com/ilya-yarats/genealogy-skills/issues"}:
                 errors.append("OpenAI interface: incorrect public listing URL")
         if "brandColor" in interface and interface["brandColor"] != "#26474B":
             errors.append("OpenAI interface: unexpected brand color")

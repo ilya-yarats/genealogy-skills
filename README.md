@@ -6,12 +6,12 @@ or carry a source-linked result from one skill to the next.
 
 **Version 0.3.4 · Prepared locally · English instructions · MIT · By Illia Yarats**
 
-[Project repository](https://github.com/ilya-yarets/genealogy-skills) ·
-[Release downloads](https://github.com/ilya-yarets/genealogy-skills/releases) ·
-[Report an issue](https://github.com/ilya-yarets/genealogy-skills/issues)
+[Project repository](https://github.com/ilya-yarats/genealogy-skills) ·
+[Release downloads](https://github.com/ilya-yarats/genealogy-skills/releases) ·
+[Report an issue](https://github.com/ilya-yarats/genealogy-skills/issues)
 
 The 0.3.4 skill runtime is pinned to public source commit
-[`f095c56`](https://github.com/ilya-yarets/genealogy-skills/commit/f095c56cb78b09a28beb98ee0ac14e054eb7325c).
+[`f095c56`](https://github.com/ilya-yarats/genealogy-skills/commit/f095c56cb78b09a28beb98ee0ac14e054eb7325c).
 These prepared archives also include later documentation and packaging work;
 their delivery metadata identifies the exact committed source revision. Preparing
 them does not create a GitHub tag, release or directory listing.
@@ -87,18 +87,18 @@ The native checks below exercised plugin loading, rather than the standalone
 copy commands in this section. Avoid loading both copies of a skill at once.
 
 Download the
-[main branch as a ZIP](https://github.com/ilya-yarets/genealogy-skills/archive/refs/heads/main.zip)
+[main branch as a ZIP](https://github.com/ilya-yarats/genealogy-skills/archive/refs/heads/main.zip)
 or clone the repository:
 
 ```sh
-git clone --branch main --single-branch https://github.com/ilya-yarets/genealogy-skills.git
+git clone --branch main --single-branch https://github.com/ilya-yarats/genealogy-skills.git
 ```
 
 Open the extracted folder or cloned `genealogy-skills` directory. Downloading or
 cloning does not install the skills. A locally supplied versioned release ZIP
 uses the same `skills/` layout. Prepared local archives are not downloadable
 GitHub releases; published releases, when available, appear under
-[release downloads](https://github.com/ilya-yarets/genealogy-skills/releases).
+[release downloads](https://github.com/ilya-yarats/genealogy-skills/releases).
 Each folder under `skills/` is a complete installable skill. Copy the
 **whole selected skill folder**, including `references/`, `agents/` and `LICENSE`.
 Do not copy just `SKILL.md` or install the collection's top-level folder as one skill.

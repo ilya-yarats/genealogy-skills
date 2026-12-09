@@ -5,10 +5,10 @@
   "description": "Source-linked genealogy research, family interviews and evidence review.",
   "author": {
     "name": "Illia Yarats",
-    "url": "https://github.com/ilya-yarets"
+    "url": "https://github.com/ilya-yarats"
   },
-  "homepage": "https://github.com/ilya-yarets/genealogy-skills",
-  "repository": "https://github.com/ilya-yarets/genealogy-skills",
+  "homepage": "https://github.com/ilya-yarats/genealogy-skills",
+  "repository": "https://github.com/ilya-yarats/genealogy-skills",
   "license": "MIT",
   "keywords": ["genealogy", "family-history", "evidence-analysis"],
   "extensions": {
@@ -20,8 +20,8 @@
         "developerName": "Illia Yarats",
         "category": "Productivity",
         "capabilities": ["Genealogy research", "Interview processing", "Evidence review"],
-        "websiteURL": "https://github.com/ilya-yarets/genealogy-skills",
-        "supportURL": "https://github.com/ilya-yarets/genealogy-skills/issues",
+        "websiteURL": "https://github.com/ilya-yarats/genealogy-skills",
+        "supportURL": "https://github.com/ilya-yarats/genealogy-skills/issues",
         "brandColor": "#26474B",
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg"

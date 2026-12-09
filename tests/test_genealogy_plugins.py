@@ -101,6 +101,9 @@ class GenealogyPluginPackages(unittest.TestCase):
                 for name in RUNTIME_FILES:
                     self.assertEqual(contents[name], (ROOT / name).read_bytes(), name)
                 self.assertIn(manifest_path(target), contents)
+                manifest = json.loads(contents[manifest_path(target)])
+                self.assertEqual(manifest["author"]["url"], "https://github.com/ilya-yarats")
+                self.assertEqual(manifest["repository"], "https://github.com/ilya-yarats/genealogy-skills")
                 other = manifest_path("anthropic" if target == "openai" else "openai")
                 self.assertNotIn(other, contents)
                 self.assertFalse(any(name.startswith(("evals/", ".git/", ".local/", "hooks/",
