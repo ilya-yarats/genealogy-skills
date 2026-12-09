@@ -14,10 +14,10 @@ what was actually read and what remained unavailable. Remove private data and
 access-bearing links before sharing. Keep any original response unchanged in
 private evidence storage; label a redacted public copy and record what changed.
 
-The repository is [ilya-yarets/genealogy-skills](https://github.com/ilya-yarets/genealogy-skills).
-Use [issues](https://github.com/ilya-yarets/genealogy-skills/issues)
+The repository is [ilya-yarats/genealogy-skills](https://github.com/ilya-yarats/genealogy-skills).
+Use [issues](https://github.com/ilya-yarats/genealogy-skills/issues)
 for a reproducible problem or proposal, and
-[pull requests](https://github.com/ilya-yarets/genealogy-skills/pulls) for a focused change.
+[pull requests](https://github.com/ilya-yarats/genealogy-skills/pulls) for a focused change.
 Base proposed changes on the current `main` branch and submit them through a
 pull request. No tagged release has been issued.
 Do not include private family records or unredacted responses.

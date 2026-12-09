@@ -23,7 +23,7 @@ input paths. Public copies remove only that local release-root prefix. Each run
 records original/public hashes, the transform and occurrence count; no semantic
 repair was made. Blind assessors reviewed the unchanged private deliveries. Baseline runtime
 bytes match the public 0.3.3 source at
-[1efd6839](https://github.com/ilya-yarets/genealogy-skills/tree/1efd6839e07076660799df3f8168a82b3f2cb8eb/skills/family-interview-to-tree).
+[1efd6839](https://github.com/ilya-yarats/genealogy-skills/tree/1efd6839e07076660799df3f8168a82b3f2cb8eb/skills/family-interview-to-tree).
 Candidate runtime hashes match this package's standalone interview skill. The
 baseline can be obtained at that pinned revision; its hashes remain in the index.
 The optional handoff contract stays v1; these run IDs describe experiments, not a
