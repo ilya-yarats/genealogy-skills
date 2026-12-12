@@ -82,6 +82,20 @@ jurisdiction and verify current coverage before relying on a route.
 - Zaporizhzhia regional archive, fond Р-1378, inventory 1, PDF pages 5 and
   68–69, lists 238 files with numbering through 569, including lettered entries.
 
+## Name comparison
+
+Keep source text and exact query strings intact. For comparison, NFC joins
+canonically equivalent forms such as `ё` and `е` plus U+0308. A portal may
+index only one representation. If relevant, try the alternate form and
+log the actual query separately. Treat both forms as one spelling. A
+different result count tells you about retrieval, not the number of people.
+
+Check the suspect character when two strings look alike. Latin `A` (U+0041)
+and Cyrillic `А` (U+0410) stay distinct. Flag mixed script as a possible
+transcription issue. Keep accent removal, `ё` → `е` and transliteration
+as explicit search variants. Never treat an empty comparison key or two
+keys stripped of all their letters as a match. Confirm identity separately.
+
 ## Search log
 
 | ID | Source and collection | Query/range and filters | Date | Material read | Result | Resume at |

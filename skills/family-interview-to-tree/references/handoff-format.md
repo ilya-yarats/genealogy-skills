@@ -25,8 +25,9 @@ no permissions.
 not permission to change a tree. Successful analysis can yield `unresolved`.
 
 Local IDs (`S1`, `P1`, `C1`, `H1`) stay stable within one case. Reuse supplied
-IDs when continuing; namespace collisions between cases. A matching ID does
-not establish that two people or sources are the same.
+IDs when continuing and namespace collisions between cases. Match IDs exactly,
+including script and Unicode representation. Never normalize IDs to repair a
+reference. A matching ID does not establish that two people or sources are the same.
 
 `sources[].notes`, `people[].notes`, `claims[].notes` and `coverage[].reason`
 are required in every applicable record, including records inherited from a
@@ -78,6 +79,16 @@ An unnamed position's number is bookkeeping, not birth order.
 - `basis`: `document`, `oral`, `machine`, `inference`, `calculation`.
 - `support`: `unassessed`, `single-source`, `independent-support`, `dependent`,
   `conflicting`. This assesses evidence for this claim, not votes.
+  Use `independent-support` only when you can explain in `notes` how at
+  least two accounts separately obtained this fact. Two matching accounts
+  of unknown origin alone leave support `unassessed`. Use `dependent` for
+  demonstrated reuse and `conflicting` for incompatible readings. Keep all
+  disagreements visible even when other sources agree.
+  Cite each origin separately. The structural minimum is two distinct
+  (source ID, locator) pairs. Two witnesses in one file can have separate
+  speaker or entry locators. Different excerpts at one location still count
+  once. For this count only, the validator trims outer locator whitespace
+  and compares NFC forms. It preserves the input and cannot verify provenance.
 - `review` is always `proposed`: the set prepares proposals. Previously accepted
   owner facts may be described in `notes` with the supplied decision basis;
   do not change their status in the source system. Evidence assessment does
@@ -156,6 +167,13 @@ For an external performed search, add the actual `searched_at`. When carrying
 forward a prior log, use `origin: supplied-log` and preserve its stated date:
 this reports a previous search, not a new run. Use `origin: performed-now` for
 an actual current lookup and `origin: planned` for a plan.
+
+For a zero, state the searched fields, variants and dates in `query` and
+`scope`, the actual coverage and gaps in `examined`, and the next check in
+`resume`. `no-match-in-scope` can answer a question about an index query
+while the underlying event remains `unresolved`. Explain any inference
+from silence and why the record would be expected. Validation cannot
+establish completeness from these strings.
 
 Coverage row:
 `{"item":"S1, 00:40 - account of a sister","disposition":"proposed","target_ids":["P2","C2"],"reason":"What is preserved or missing"}`.

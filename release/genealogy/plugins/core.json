@@ -1,22 +1,22 @@
 {
-  "version": "0.3.6",
+  "version": "0.3.7",
   "public_base_commit": "fec9c290e8b4cb8dd4662e3a08438e7d73584896",
   "runtime_sha256": {
     "skills/family-interview-to-tree/LICENSE": "d42e79cf052ea5c1f3a187f392fbc661d9842d3768df6d3b6a425c33bc9465d2",
-    "skills/family-interview-to-tree/SKILL.md": "eef3c24a4ec5f7e361fa18a63d2e2499d3566fcad9495a299f76f0a7e52207d4",
+    "skills/family-interview-to-tree/SKILL.md": "d364bd43db7b485dba498eb6455af5e588d4b5270cf4321c867eb25203eac888",
     "skills/family-interview-to-tree/agents/openai.yaml": "e3d2017bb6742696e8851bfa807ed575aee3cdb8e3a503d1ac53a55dd69946fc",
-    "skills/family-interview-to-tree/references/handoff-format.md": "ec43f872112bfddb17abd00fc54d7e5dbc498526d0cdae87e609156c0ebd8dc8",
+    "skills/family-interview-to-tree/references/handoff-format.md": "2911c167ce813f2981083417bde2e9683698fb534fdc467f93e83aed4d8e8685",
     "skills/family-interview-to-tree/references/task-context.md": "f8b0a4aabd155c1af9146f895887d3691385d8bfe9099252c65b0e86f37460f1",
     "skills/genealogy-evidence-review/LICENSE": "d42e79cf052ea5c1f3a187f392fbc661d9842d3768df6d3b6a425c33bc9465d2",
-    "skills/genealogy-evidence-review/SKILL.md": "aa6917813a9eebb2274c87499cadbc29fdfd93f7e78f72d020d84ad4cba0d855",
+    "skills/genealogy-evidence-review/SKILL.md": "376a6b19b7bc30757e99682371a7929560cbba0e6b66b85c6990edee1327578b",
     "skills/genealogy-evidence-review/agents/openai.yaml": "b3cd28c5f9a76c467d3ae32012a60de72dbaece4f288d21745512ac2576628b1",
-    "skills/genealogy-evidence-review/references/handoff-format.md": "ec43f872112bfddb17abd00fc54d7e5dbc498526d0cdae87e609156c0ebd8dc8",
+    "skills/genealogy-evidence-review/references/handoff-format.md": "2911c167ce813f2981083417bde2e9683698fb534fdc467f93e83aed4d8e8685",
     "skills/genealogy-evidence-review/references/task-context.md": "f8b0a4aabd155c1af9146f895887d3691385d8bfe9099252c65b0e86f37460f1",
     "skills/genealogy-researcher/LICENSE": "d42e79cf052ea5c1f3a187f392fbc661d9842d3768df6d3b6a425c33bc9465d2",
-    "skills/genealogy-researcher/SKILL.md": "6752f471c3118e300f786976b93b8e7597300f305d356b334e83a1d82d010275",
+    "skills/genealogy-researcher/SKILL.md": "81907b2d886855bb39cfea13245edf5799061e2641919f2fa3d85fab4d78d715",
     "skills/genealogy-researcher/agents/openai.yaml": "0f40272f7c4caa62082b7538166b9d2aabf685376a9872020d3e6af2837c3c8f",
-    "skills/genealogy-researcher/references/handoff-format.md": "ec43f872112bfddb17abd00fc54d7e5dbc498526d0cdae87e609156c0ebd8dc8",
-    "skills/genealogy-researcher/references/research-sheet.md": "525d4d29ffbd39807e0a30e40d2f97699d8794c56d8f19ed669745ca94b5c4a0",
+    "skills/genealogy-researcher/references/handoff-format.md": "2911c167ce813f2981083417bde2e9683698fb534fdc467f93e83aed4d8e8685",
+    "skills/genealogy-researcher/references/research-sheet.md": "dabbb422b9474ab1739ad7fe1ba204a2f6adfe260fb19b65aa9399e845aa64ef",
     "skills/genealogy-researcher/references/task-context.md": "f8b0a4aabd155c1af9146f895887d3691385d8bfe9099252c65b0e86f37460f1"
   }
 }

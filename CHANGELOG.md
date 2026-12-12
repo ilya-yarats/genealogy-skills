@@ -1,5 +1,15 @@
 # Release notes
 
+## 0.3.7 · Unreleased candidate · 2026-12-12
+
+- Require two separately locatable accounts for `independent-support`
+  in a v1 claim. Distinct excerpts at the same location do not count
+  twice. Check how each account learned the fact before using that label.
+- Separate a completed index query from the wider event question. Keep
+  missing dates, roles or spellings visible before inferring absence.
+- Compare canonical Unicode spellings separately from mixed-script,
+  accent and transliteration variants. Retain original names and exact IDs.
+
 ## 0.3.6 · Unreleased candidate · 2026-12-12
 
 - The researcher tracks supplemental inventories separately, keeps lettered

@@ -23,7 +23,7 @@ except ImportError:
     from validate_genealogy_handoff import validate
 
 
-VERSION = "0.3.6"
+VERSION = "0.3.7"
 SKILLS = ("genealogy-researcher", "family-interview-to-tree", "genealogy-evidence-review")
 CASES = ("research", "interview", "evidence-review")
 WORKFLOW_STEPS = ("01-interview", "02-research", "03-review")

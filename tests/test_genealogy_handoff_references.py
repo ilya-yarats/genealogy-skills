@@ -45,6 +45,42 @@ class HandoffReferenceValidation(unittest.TestCase):
         self.assertEqual(MODULE.validate(data), expected)
         self.assertEqual(data, before, "Validation must not repair or normalize a result.")
 
+    def test_independent_support_needs_separately_locatable_evidence(self):
+        data = sample()
+        claim = data["claims"][0]
+        claim["support"] = "independent-support"
+        expected = ["claim.support: independent-support requires two distinct evidence locations"]
+        self.assert_validation(data, expected)
+        first = claim["source_refs"][0]
+        first.update(locator="Café, line 1", excerpt="door")
+        for locator in ("Café, line 1", " Café, line 1 ", "Cafe\u0301, line 1"):
+            with self.subTest(locator=locator):
+                claim["source_refs"] = [first, dict(first, locator=locator, excerpt="doorway")]
+                self.assert_validation(data, expected)
+        claim["support"] = "unassessed"
+        self.assert_validation(data, [])
+
+    def test_independent_support_allows_distinct_witnesses_in_one_source(self):
+        data = sample()
+        claim = data["claims"][0]
+        claim.update(support="independent-support", notes="Separate firsthand statements at lines 1 and 8.")
+        claim["source_refs"].append({"source_id": "S1", "locator": "line 8"})
+        self.assert_validation(data, [])
+        data["sources"].append(dict(data["sources"][0], id="S2", title="Second interview"))
+        claim["source_refs"][1].update(source_id="S2", locator="line 1")
+        claim["notes"] = "Separately interviewed eyewitnesses, each at line 1."
+        self.assert_validation(data, [])
+
+    def test_evidence_ids_are_opaque_across_scripts_and_unicode_forms(self):
+        for original, other in [("P1", "\u04201"), ("P-é", "P-e\u0301")]:
+            with self.subTest(original=original, other=other):
+                data = sample()
+                data["people"][0].update(id=original, label="Але\u0308на")
+                data["claims"][0]["person_id"] = other
+                self.assert_validation(data, ["claim.person_id: dangling reference"])
+                data["people"][1].update(id=other, label="Aлёна")
+                self.assert_validation(data, [])
+
     def test_typed_references_accept_existing_targets_and_empty_groups(self):
         for references in [[], ["P2"], ["P1", "P2"]]:
             with self.subTest(references=references):

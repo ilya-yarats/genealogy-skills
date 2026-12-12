@@ -1,6 +1,6 @@
-# Genealogy Skills plugin — 0.3.6 unreleased candidate
+# Genealogy Skills plugin — 0.3.7 unreleased candidate
 
-Version 0.3.6 packages three independently usable genealogy skills by Illia Yarats.
+Version 0.3.7 packages three independently usable genealogy skills by Illia Yarats.
 The OpenAI and Anthropic archives contain the same skill instructions and local
 references. Their manifests adapt the package layout and presentation for each
 host; they do not add another research method or an automatic workflow engine.

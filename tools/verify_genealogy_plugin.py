@@ -22,13 +22,13 @@ except ImportError:
     from check_genealogy_release import inspect_text
 
 
-VERSION = "0.3.6"
+VERSION = "0.3.7"
 TARGETS = ("openai", "anthropic")
 SKILLS = ("genealogy-researcher", "family-interview-to-tree", "genealogy-evidence-review")
 COMMON = ("SKILL.md", "LICENSE", "agents/openai.yaml", "references/handoff-format.md", "references/task-context.md")
 RUNTIME_FILES = ({f"skills/{skill}/{name}" for skill in SKILLS for name in COMMON}
                  | {"skills/genealogy-researcher/references/research-sheet.md"})
-CORE_SHA256 = "623250b81f9e1b354e6a7388298393e13939001a7b088e21ab423b086249ecbb"
+CORE_SHA256 = "b77cf1a658462c3edf045b361d6e8664f3c6864f8b3e12365c9cee8ea6878c7f"
 SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 SCHEMA_SHA256 = "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883"
 SCHEMA_LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"

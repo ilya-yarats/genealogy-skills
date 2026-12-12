@@ -95,7 +95,9 @@ Distinguish the narrator's direct words, their retelling of another person's
 words, machine reading and model inference. "I remember clearly" is confident
 oral testimony; absent documents mean no documentary confirmation, not doubt
 expressed by the narrator. Retain "I think" or "I cannot remember" only where
-said. Repeating one account is not independent corroboration. For a model
+said. Two relatives repeating one story share one origin. If neither says how
+they learned it, leave independence unassessed. For separate firsthand reports,
+cite each speaker and passage and explain their knowledge. For a model
 hypothesis, state its basis, limits and what would distinguish alternatives.
 
 Preserve a story with its participants and locator, and extract its checkable
@@ -120,6 +122,10 @@ already accepted by the owner.
 
 For a continuation, read the supplied previous result. Preserve IDs, add new
 locators to information already represented and list new proposals and corrections.
+Keep names as supplied. Compare NFC copies to catch differences in Unicode
+representation. Flag Latin/Cyrillic lookalikes for clarification. Neither
+spelling alone nor normalization identifies a person. Keep IDs exact.
+
 On replay, compare the source version, speaker, passage, participant, role
 and assertion. Reuse the person, claim and citation for an already represented
 fact. Recover a missed fact from the same passage as a separate proposal and

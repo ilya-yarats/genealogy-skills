@@ -125,7 +125,9 @@ common private-path/credential patterns. Keep personal notes outside the tree.
 Intentional source edits are checked as new content; they do not require changing
 a shipped manifest. This is validation, not a committed-release build or proof
 that an edited checkout is clean. For a source export without `.git`, pass
-`--source-commit <full-source-sha>` from the delivery receipt explicitly.
+`--source-commit <full-source-sha>` using the exact commit that supplied the
+files. A revision supplied on the command line labels the check. It cannot
+prove that your files match that revision.
 
 The GitHub Actions workflow runs these commands and the offline plugin
 build check below for pushes, pull requests and manual dispatch. Its matrix is Linux/Python 3.10, macOS/Python 3.14
@@ -150,10 +152,10 @@ From a committed Git checkout root with Python 3.10+ and Git available, use new
 output paths outside the checkout:
 
 ```sh
-python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.6-openai.zip --target openai
-python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.6-openai.zip --target openai
-python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.6-anthropic.zip --target anthropic
-python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.6-anthropic.zip --target anthropic
+python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.7-openai.zip --target openai
+python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.7-openai.zip --target openai
+python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.7-anthropic.zip --target anthropic
+python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.7-anthropic.zip --target anthropic
 ```
 
 The builder uses the checkout's full `HEAD` SHA and requires its inputs to match
@@ -169,7 +171,7 @@ For the complete offline packaging gate, choose a new directory outside the
 checkout and run:
 
 ```sh
-python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.6
+python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.7
 ```
 
 The helper builds each profile twice, verifies actual ZIPs and extracted files,
@@ -310,24 +312,22 @@ announce incompatibilities even before 1.0. Revisit independent skill versions
 only if their release cycles actually diverge.
 
 Update release notes and the explicit export file list for new distributable
-files. The additional consumer/source-export builder remains a canonical
-integration-checkout tool. Commit reviewed source inputs there before building,
-then run:
+files. For a clean source copy without Git history, run the following
+check from its root after replacing the placeholder with its 40-character
+commit ID.
 
 ```sh
-python3 tools/build_genealogy_release.py .local/releases/genealogy-skills-0.3.6.zip
-python3 tools/build_genealogy_release.py --github .local/releases/genealogy-skills-0.3.6-github.zip
+python3 -B tools/check_genealogy_repository.py --source-commit "REPLACE_WITH_FULL_COMMIT_SHA"
 ```
 
-For a later version, update the package version and filename first. The builder
-requires a new output path and will not overwrite an existing ZIP. Verify the
-extracted package, its source revision and checksums; retain the previous release.
+This validates the public files without producing release archives. Maintain
+separate output paths for new builds. Verify the extracted package, its
+source revision and checksums. Retain the previous release.
 Keep MIT notices with owned material and separately identify any third-party
 content. Never export private archives, raw local paths, unrelated skills or the
 mixed source repository's old Git history. The GitHub export includes CI and
 source checks and excludes generated release identity/manifest files. It is a
-clean file tree, not an initialized Git repository. Keep its source SHA and ZIP
-checksum in the delivery receipt; eventual public Git history starts separately.
+clean file tree. Keep its source SHA and ZIP checksum in the delivery receipt.
 
 Building, merging, installing and publishing are separate actions. The maintainer
 must have the appropriate authorization for each; passing checks alone does not

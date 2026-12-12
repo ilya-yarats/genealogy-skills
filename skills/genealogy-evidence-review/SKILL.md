@@ -83,6 +83,10 @@ not reject them merely for lacking an official document.
   the observation that would separate the candidates.
 - Do not turn transliteration or a similar place name into established identity.
   Preserve original spelling and label normalization as provisional.
+  Compare NFC copies for canonical Unicode equivalence. Flag mixed-script
+  lookalikes separately. Do not silently substitute Latin for Cyrillic,
+  remove accents or fold `ё` into `е`. A spelling match alone supplies no
+  new witness and cannot decide identity.
 - Distinguish birth from baptism, death from burial and recording from event
   dates. Preserve "about," ranges, partial dates and unknown components.
 - Do not silently select a calendar. Conversion is a separate calculation with
@@ -102,6 +106,10 @@ not reject them merely for lacking an official document.
   record series, file, entry and participant role before grouping it. Preserve
   distinct documents with similar titles and mark unknown dependence. When
   an input changes, identify which conclusions actually need reconsideration.
+  Separate the item count from the origins you can establish. For example,
+  two matching abstracts without provenance leave independence unassessed.
+  For independent support, cite each account and explain how the informants
+  separately learned this fact. Different IDs or dates alone cannot show it.
 - Trace the locator too. An index line number does not identify a register
   entry or file without a cross-reference. If that link is missing, first
   obtain the index key or full citation. Make any proposed lookup conditional
@@ -109,9 +117,12 @@ not reject them merely for lacking an official document.
 - Mark observations, calculations and inferences separately. Kinship inferred
   from proximity, household membership or age needs explicit assumptions and
   consideration of alternatives.
-- Absence of a mention is not absence of an event. Use negative evidence only
-  with an explanation of why a record was expected and which relevant material
-  was actually examined.
+- For a negative result, state what should have been recorded, why, and
+  whether the relevant jurisdiction, dates, roles and name variants were
+  actually covered. Check gaps in surviving pages and indexing. Answer a
+  narrow query within its scope. A partial index alone leaves the broader
+  event unresolved. Even a complete search supports only a bounded
+  inference. Identify the next record that could change it.
 
 For each explanation, give supporting and opposing evidence, dependent accounts,
 untested assumptions and gaps. Do not bury a strong contradiction among matches.

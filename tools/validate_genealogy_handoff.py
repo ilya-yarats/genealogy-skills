@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import unicodedata
 
 
 # These exact fields and predicates have reference semantics in v1. Other
@@ -107,6 +108,7 @@ def validate(data):
         refs = row.get("source_refs")
         require(isinstance(refs, list) and bool(refs), "claim.source_refs: evidence reference required")
         citations = set()
+        locations = set()
         for ref in refs if isinstance(refs, list) else []:
             if fields(ref, ["source_id", "locator"], "source_ref"):
                 require(ref.get("source_id") in ids["sources"], "source_ref.source_id: dangling reference")
@@ -115,6 +117,11 @@ def validate(data):
                 citation = json.dumps(ref, sort_keys=True)
                 require(citation not in citations, "claim.source_refs: repeated identical citation")
                 citations.add(citation)
+                # Excerpts can differ at one location. Keep source IDs opaque.
+                locations.add((ref["source_id"], unicodedata.normalize("NFC", ref["locator"].strip())))
+        if row["support"] == "independent-support":
+            require(len(locations) >= 2,
+                    "claim.support: independent-support requires two distinct evidence locations")
     for row in arrays["hypotheses"]:
         if not fields(row, ["question", "dependence", "conclusion", "resolving_evidence"], "hypothesis"):
             continue

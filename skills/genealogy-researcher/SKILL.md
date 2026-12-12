@@ -53,12 +53,19 @@ lookups. A planned query, model recollection or page address is not a checked re
   for missing scope and `not-run` for a plan. Preserve earlier log entries.
 - Explain name variants: original spelling, language variant or suspected OCR
   error. A generated variant is a search hypothesis, not a documented alias.
+  Preserve the literal query. Compare a separate NFC copy when possible.
+  Inspect [lookalike letters and accents](references/research-sheet.md#name-comparison)
+  before counting results or broadening a failed search.
 - When narrowing or broadening a query, change an identifiable parameter and
   retain the result. Repeat an unsuccessful search for a new variant, corrected
   error, changed access/coverage or explicit request; explain the reason.
 - Distinguish no match in the examined scope from no record existing. Site errors,
   login requirements, uncovered years and unread volumes do not establish a
   negative result about a person.
+  Before weighing silence, explain why this event and role should appear
+  here. Check surviving ranges, index omissions and plausible variants.
+  If a relevant gap remains, name the gap and next lookup. A completed query
+  can answer a narrow index question while the event stays unresolved.
 - Track reading ranges and a resumption point for large collections. Downloaded
   images, thumbnail overviews and records actually read have different coverage.
 - State which fields were searched. A surname absent from file titles can still
@@ -100,6 +107,9 @@ One document can concern several people: keep one source and separate claims
 for each person. Republishing a document does not create independent evidence.
 Assess dependence for the particular claim: a source may add new information
 about a marriage while repeating another source's birth information.
+For each claimed independent account, identify how it learned the fact.
+Keep copies tied to their origin. When provenance is missing, report the
+number of items reviewed and leave independence unassessed.
 
 Do not fill an unknown day with January 1. Distinguish birth from baptism and
 death from burial. Calendar conversion needs an established basis; otherwise

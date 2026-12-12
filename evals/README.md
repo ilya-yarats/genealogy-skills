@@ -28,7 +28,7 @@ The original candidate corresponds to the interview skill in
 [0.3.4](https://github.com/ilya-yarats/genealogy-skills/tree/04ec7c0cde6cc2df4a159271724561a0b5138761/skills/family-interview-to-tree).
 In the frozen index, “delivered skill” refers to that historical version.
 The checker pins both historical file-hash maps and independently checks the
-current interview files. It does not replay the old tests against 0.3.6.
+current interview files. It does not replay the old tests against 0.3.7.
 The optional handoff contract stays v1; these run IDs describe experiments, not a
 new required case-store schema.
 

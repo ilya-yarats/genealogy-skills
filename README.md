@@ -4,13 +4,13 @@ A family of independent AI agent skills for collecting family testimony,
 researching records and reviewing genealogical evidence. Start with one task
 or carry a source-linked result from one skill to the next.
 
-**Version 0.3.6 · Unreleased candidate · English instructions · MIT · By Illia Yarats**
+**Version 0.3.7 · Unreleased candidate · English instructions · MIT · By Illia Yarats**
 
 This candidate adds checks for namesakes, date conflicts, repeat citations
 and unread originals. For an interrupted search, keep the last readable page
 and the first missing page separate. See the researcher's
 [inventory checks](skills/genealogy-researcher/references/research-sheet.md#inventory-and-variant-checks).
-The release links below refer to 0.3.4. Use this source tree to review 0.3.6.
+The release links below refer to 0.3.4. Use this source tree to review 0.3.7.
 
 [Project repository](https://github.com/ilya-yarats/genealogy-skills) ·
 [Release v0.3.4](https://github.com/ilya-yarats/genealogy-skills/releases/tag/v0.3.4) ·
@@ -117,14 +117,16 @@ that archive's README for the plugin route and namespaced commands instead.
 The native checks below exercised plugin loading, rather than the standalone
 copy commands in this section. Avoid loading both copies of a skill at once.
 
-For **0.3.6**, select the `codex/genealogy-skills-0.3.6` review branch
+For **0.3.7**, select the `codex/genealogy-skills-0.3.7` review branch
 and choose **Code → Download ZIP**, or clone it into a new directory.
 
 ```sh
-git clone --branch codex/genealogy-skills-0.3.6 --single-branch https://github.com/ilya-yarats/genealogy-skills.git genealogy-skills-0.3.6
+git clone --branch codex/genealogy-skills-0.3.7 --single-branch https://github.com/ilya-yarats/genealogy-skills.git genealogy-skills-0.3.7
 ```
 
 Check the version at the top of the downloaded README before copying files.
+The [0.3.6 review branch](https://github.com/ilya-yarats/genealogy-skills/tree/codex/genealogy-skills-0.3.6)
+remains available for comparison.
 For the **default branch**, download the
 [main branch as a ZIP](https://github.com/ilya-yarats/genealogy-skills/archive/refs/heads/main.zip)
 or clone the repository:
@@ -255,6 +257,11 @@ to import. An empty `coverage` list remains valid in v1; a nonempty list also do
 not prove completeness against the input. The validator also rejects
 identical citations repeated within one claim, references to uninspected or
 unavailable sources as evidence, and self-links for listed binary relationships.
+For `independent-support`, give at least two distinct evidence locations
+and explain why the accounts are independent for that fact. If an older
+answer lacks this support, preserve it and propose a qualified assessment.
+Two locations alone do not establish independence. A limited search can
+answer a question about the index while leaving the event unresolved.
 Keep an unseen original as a lead and cite the account actually read. Preserve
 impossible dates as attributed text and flag them for review. The validator
 does not infer calendar validity, independence or identity. If an old
@@ -273,8 +280,9 @@ python3 -B tools/check_genealogy_evals.py
 The source checker creates a temporary consumer package, verifies it and removes
 the temporary files. It leaves the checkout unchanged. Do not run the strict
 release-archive verifier directly on a Git checkout. For a local source export
-without Git history, add `--source-commit <full-source-sha>` from its delivery
-receipt to the source-check command. See [contribution rules](CONTRIBUTING.md)
+without Git history, add `--source-commit <full-source-sha>` to the source-check
+command. Use the full commit ID that the ZIP came from. For a branch download,
+check that the branch has not advanced since the download. See [contribution rules](CONTRIBUTING.md)
 for the source/archive distinction and CI limits.
 
 The source checkout also includes the OpenAI/Anthropic plugin builder, verifier,
@@ -283,7 +291,7 @@ build check creates two builds of each profile, verifies the actual ZIPs and
 extractions, and compares runtime files and repeated bytes:
 
 ```sh
-python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.6
+python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.7
 ```
 
 Use a new output directory outside the checkout so generated files do not enter
@@ -301,7 +309,7 @@ The folders use the [Agent Skills format](https://agentskills.io/specification).
 `agents/openai.yaml` adds Codex UI metadata; the core workflow is in `SKILL.md`
 and local references. No host-specific tool name is required by the workflow.
 
-The following results describe 0.3.4. They do not certify 0.3.6.
+The following results describe 0.3.4. They do not certify 0.3.7.
 Version 0.3.4 includes a focused participant-attribution rule and
 [eight paired synthetic cases](evals/README.md), with first-output copies,
 declared path-only redactions, separate rubrics and recorded limitations. Earlier
