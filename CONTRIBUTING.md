@@ -19,7 +19,9 @@ Use [issues](https://github.com/ilya-yarats/genealogy-skills/issues)
 for a reproducible problem or proposal, and
 [pull requests](https://github.com/ilya-yarats/genealogy-skills/pulls) for a focused change.
 Base proposed changes on the current `main` branch and submit them through a
-pull request. No tagged release has been issued.
+pull request. [v0.3.4](https://github.com/ilya-yarats/genealogy-skills/releases/tag/v0.3.4)
+is published from `04ec7c0cde6cc2df4a159271724561a0b5138761`. Keep that tag and
+its assets unchanged; prepare reviewed changes for a later release.
 Do not include private family records or unredacted responses.
 
 ## Decide where a change belongs
@@ -125,15 +127,16 @@ a shipped manifest. This is validation, not a committed-release build or proof
 that an edited checkout is clean. For a source export without `.git`, pass
 `--source-commit <full-source-sha>` from the delivery receipt explicitly.
 
-The prepared GitHub Actions workflow runs these commands and the offline plugin
+The GitHub Actions workflow runs these commands and the offline plugin
 build check below for pushes, pull requests and manual dispatch. Its matrix is Linux/Python 3.10, macOS/Python 3.14
 and Windows/Python 3.14. Actions are pinned to full commits; the token has only
 `contents: read`, checkout credentials are not persisted, and no release, install
 or merge step is present. No dependencies beyond Python's standard library are
 needed by these checks. Symlink rejection tests report a skip if the OS does
-not permit creating a test symlink. The matrix is configuration, not evidence
-that GitHub jobs or agent-host compatibility tests have run. Add required status
-checks to branch protection only after their first successful GitHub execution.
+not permit creating a test symlink. [Main CI 42525237017](https://github.com/ilya-yarats/genealogy-skills/actions/runs/42525237017)
+passed all three jobs on `04ec7c0`, with 44 tests per job and no skips. This is one
+44-test suite executed in three environments; it does not prove agent-host
+compatibility. Required checks are already configured for public main.
 
 ### Build and check plugin ZIPs from a source checkout
 
@@ -147,10 +150,10 @@ From a committed Git checkout root with Python 3.10+ and Git available, use new
 output paths outside the checkout:
 
 ```sh
-python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.4-openai.zip --target openai
-python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.4-openai.zip --target openai
-python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.4-anthropic.zip --target anthropic
-python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.4-anthropic.zip --target anthropic
+python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.6-openai.zip --target openai
+python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.6-openai.zip --target openai
+python3 -B tools/build_genealogy_plugin.py ../genealogy-skills-0.3.6-anthropic.zip --target anthropic
+python3 -B tools/verify_genealogy_plugin.py ../genealogy-skills-0.3.6-anthropic.zip --target anthropic
 ```
 
 The builder uses the checkout's full `HEAD` SHA and requires its inputs to match
@@ -166,7 +169,7 @@ For the complete offline packaging gate, choose a new directory outside the
 checkout and run:
 
 ```sh
-python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.4
+python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.6
 ```
 
 The helper builds each profile twice, verifies actual ZIPs and extracted files,
@@ -175,6 +178,83 @@ leaves the extracted files unchanged. It uses Python's standard library and Git,
 without client installation, plugin loading, authentication, network or model
 calls. CI runs this check in the runner's temporary directory and does not upload
 release assets. This gate proves packaging behavior, not native host compatibility.
+
+### Rebuild the published consumer and source ZIPs
+
+`tools/build_genealogy_release.py` belongs to the separate canonical integration
+checkout; it is not a command available in this public repository. The public
+modules do provide the source inventory and consumer projection. The following
+recipe rebuilds the frozen v0.3.4 assets using only files committed at its exact
+source revision. It does not package a newer or edited checkout as v0.3.4.
+
+Use a separate clean clone checked out at
+`04ec7c0cde6cc2df4a159271724561a0b5138761`, Python 3.10+ and Git. Run from that
+clone's root, choosing a new output directory outside it. The recipe rejects
+unexpected files, symlinks, changed tracked inputs, a different revision and an
+existing output directory. It generates historical preparation metadata exactly
+as the published archive did; those status fields do not undo its publication.
+
+```sh
+python3 -B - ../genealogy-rebuild-v0.3.4 <<'PY'
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+
+root = Path.cwd().resolve()
+sys.path.insert(0, str(root / "tools"))
+import check_genealogy_repository as repository
+import verify_genealogy_package as package
+
+revision = "04ec7c0cde6cc2df4a159271724561a0b5138761"
+if repository.source_revision(root) != revision:
+    raise SystemExit("Use a clean checkout of the exact v0.3.4 source commit")
+source = repository.collect(root)
+for name, data in source.items():
+    committed = subprocess.check_output(["git", "show", revision + ":" + name])
+    if data != committed:
+        raise SystemExit("An input differs from the selected source commit")
+errors = repository.verify(root, revision)
+if errors:
+    raise SystemExit("; ".join(errors))
+consumer = repository.consumer_payloads(source, revision)
+output = Path(sys.argv[1]).resolve()
+if output == root or root in output.parents:
+    raise SystemExit("Choose an output directory outside the checkout")
+output.mkdir(exist_ok=False)
+for suffix, files in (("", consumer), ("-github", source)):
+    wrapper = "genealogy-skills-0.3.4" + suffix
+    path = output / (wrapper + ".zip")
+    with path.open("xb") as stream, zipfile.ZipFile(stream, "w") as archive:
+        for name, data in sorted(files.items()):
+            info = zipfile.ZipInfo(wrapper + "/" + name, (2026, 11, 6, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, data, compresslevel=9)
+    print(path.name, len(files), package.digest(path.read_bytes()))
+PY
+```
+
+For the published inputs, the recipe produces 82 consumer and 102 source members.
+The following SHA-256 values were reproduced on macOS arm64 with CPython 3.14.0
+and zlib 1.2.12; compare with the release's `SHA256SUMS.txt`:
+
+```text
+9430d10b5eaf32d55fd76d61e6c25fdaa02f1a2c4286b8dc74f68601ab32f259  genealogy-skills-0.3.4.zip
+0cd894dc594514843f55817dea5bdbd9987310476fd7e3078635048c8b056f12  genealogy-skills-0.3.4-github.zip
+```
+
+ZIP byte identity is verified for repeated builds in the same tested environment.
+A single cross-platform ZIP hash is not established: the existing Windows CI
+plugin ZIP hashes differ from Linux/macOS, while repeat builds within each job
+and verified contents pass. The cause is unresolved. Do not relabel a differing
+ZIP with a published checksum or treat that checksum as a platform-independent
+content manifest. Keep the printed hash, Python/zlib versions and environment
+with each rebuild. To inspect results, extract into a new directory and run
+`tools/verify_genealogy_package.py` for the consumer, or
+`tools/check_genealogy_repository.py --source-commit 04ec7c0cde6cc2df4a159271724561a0b5138761`
+for the source root. Neither path installs skills or runs a model.
 
 ### Additional canonical integration checks
 
@@ -235,8 +315,8 @@ integration-checkout tool. Commit reviewed source inputs there before building,
 then run:
 
 ```sh
-python3 tools/build_genealogy_release.py .local/releases/genealogy-skills-0.3.4.zip
-python3 tools/build_genealogy_release.py --github .local/releases/genealogy-skills-0.3.4-github.zip
+python3 tools/build_genealogy_release.py .local/releases/genealogy-skills-0.3.6.zip
+python3 tools/build_genealogy_release.py --github .local/releases/genealogy-skills-0.3.6-github.zip
 ```
 
 For a later version, update the package version and filename first. The builder

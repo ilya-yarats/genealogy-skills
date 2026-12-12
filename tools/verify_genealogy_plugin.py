@@ -22,13 +22,13 @@ except ImportError:
     from check_genealogy_release import inspect_text
 
 
-VERSION = "0.3.4"
+VERSION = "0.3.6"
 TARGETS = ("openai", "anthropic")
 SKILLS = ("genealogy-researcher", "family-interview-to-tree", "genealogy-evidence-review")
 COMMON = ("SKILL.md", "LICENSE", "agents/openai.yaml", "references/handoff-format.md", "references/task-context.md")
 RUNTIME_FILES = ({f"skills/{skill}/{name}" for skill in SKILLS for name in COMMON}
                  | {"skills/genealogy-researcher/references/research-sheet.md"})
-CORE_SHA256 = "2fbe52a090876d407b824ef0b0341f1ebae3d0e4850e4604caf7b2590d4967e1"
+CORE_SHA256 = "623250b81f9e1b354e6a7388298393e13939001a7b088e21ab423b086249ecbb"
 SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 SCHEMA_SHA256 = "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883"
 SCHEMA_LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
@@ -246,12 +246,12 @@ def verify_members(members, target):
         actual_runtime = {name: digest(members[name]) for name in sorted(RUNTIME_FILES)}
         if not isinstance(core, dict) or not isinstance(build, dict):
             raise ValueError("invalid build identity")
-        if (core.get("version") != VERSION or core.get("public_core_commit") != "f095c56cb78b09a28beb98ee0ac14e054eb7325c"
+        if (core.get("version") != VERSION or core.get("public_base_commit") != "fec9c290e8b4cb8dd4662e3a08438e7d73584896"
                 or core.get("runtime_sha256") != actual_runtime):
             errors.append("canonical runtime identity mismatch")
         if (build.get("target") != target or build.get("version") != VERSION or build.get("status") != "prepared-local-only"
                 or not re.fullmatch(r"[0-9a-f]{40}", str(build.get("source_commit", "")))
-                or build.get("runtime_sha256") != actual_runtime or build.get("public_core_commit") != core.get("public_core_commit")):
+                or build.get("runtime_sha256") != actual_runtime or build.get("public_base_commit") != core.get("public_base_commit")):
             errors.append("plugin build identity mismatch")
         license_data = members["LICENSE"]
         if not license_data.startswith(b"MIT License\n") or b"Copyright (c) 2026 Illia Yarats" not in license_data:
@@ -338,7 +338,7 @@ def main():
     for error in errors:
         print("FAIL: " + error)
     if not errors:
-        print(f"PASS: {args.target} plugin {VERSION}; exact scope, hashes, manifests and three unchanged skills; no install/runtime claim")
+        print(f"PASS: {args.target} plugin {VERSION}; exact scope, hashes, manifests and three pinned skills; no install/runtime claim")
     raise SystemExit(bool(errors))
 
 

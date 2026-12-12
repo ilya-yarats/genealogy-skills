@@ -56,7 +56,7 @@ def assemble(contents, revision, target):
     contents = dict(contents)
     core = plugin.load_json(contents["CORE.json"])
     identity = {"version": plugin.VERSION, "source_commit": revision, "target": target,
-                "status": "prepared-local-only", "public_core_commit": core["public_core_commit"],
+                "status": "prepared-local-only", "public_base_commit": core["public_base_commit"],
                 "runtime_sha256": {name: plugin.digest(contents[name]) for name in sorted(plugin.RUNTIME_FILES)}}
     contents["PLUGIN_BUILD.json"] = (json.dumps(identity, indent=2) + "\n").encode()
     contents["MANIFEST.sha256"] = "".join(plugin.digest(data) + "  " + name + "\n" for name, data in sorted(contents.items())).encode()

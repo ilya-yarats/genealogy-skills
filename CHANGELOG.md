@@ -1,5 +1,28 @@
 # Release notes
 
+## 0.3.6 · Unreleased candidate · 2026-12-12
+
+- The researcher tracks supplemental inventories separately, keeps lettered
+  file numbers, follows documented changes of reference and records where
+  to resume after gaps. A title search covers only the fields searched.
+- Three Ukrainian archive routes illustrate Soviet-era finding aids.
+  The interview and evidence review skills and v1 handoff format are unchanged.
+
+## 0.3.5 · Local candidate · 2026-12-12
+
+- Separate namesakes even when two fields are blank. Preserve disputed dates
+  and distinguish the date of a record from the date to which an age refers.
+- Resume an interrupted search at the missing page. Check applied filters,
+  actual months and renumbered files before drawing conclusions from absence.
+- Preserve the speaker and qualifications on replay. Keep the written reading
+  and the proposed correction distinct.
+- The v1 wire format is unchanged. The validator now flags identical citations
+  within a claim, evidence from unseen objects, and binary self-relationships.
+  Keep earlier results intact and explain corrections in a separate proposal.
+- Plugin metadata uses `public_base_commit` for the comparison point.
+  The new files are identified by their own source commit and hashes.
+  The preserved 0.3.3 and 0.3.4 evaluations describe those versions only.
+
 ## 0.3.4 — Reference validation, plugin packages and scoped native checks (prepared locally)
 
 - Explicit person/source reference checks for documented immediate `claim.value`
@@ -38,7 +61,7 @@ and a no-skill superiority comparison remain unverified.
 
 ## 0.3.3 — Public source and hosted CI
 
-- Public source at `ilya-yarets/genealogy-skills`, integrated through reviewed
+- Public source at `ilya-yarats/genealogy-skills`, integrated through reviewed
   PR #1. No tagged release was issued as part of that integration.
 - A clean source export with pinned, read-only GitHub Actions checks for Linux,
   macOS and Windows; no publishing, installation or merge automation.

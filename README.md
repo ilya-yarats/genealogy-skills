@@ -4,22 +4,29 @@ A family of independent AI agent skills for collecting family testimony,
 researching records and reviewing genealogical evidence. Start with one task
 or carry a source-linked result from one skill to the next.
 
-**Version 0.3.4 · Prepared locally · English instructions · MIT · By Illia Yarats**
+**Version 0.3.6 · Unreleased candidate · English instructions · MIT · By Illia Yarats**
+
+This candidate adds checks for namesakes, date conflicts, repeat citations
+and unread originals. For an interrupted search, keep the last readable page
+and the first missing page separate. See the researcher's
+[inventory checks](skills/genealogy-researcher/references/research-sheet.md#inventory-and-variant-checks).
+The release links below refer to 0.3.4. Use this source tree to review 0.3.6.
 
 [Project repository](https://github.com/ilya-yarats/genealogy-skills) ·
-[Release downloads](https://github.com/ilya-yarats/genealogy-skills/releases) ·
+[Release v0.3.4](https://github.com/ilya-yarats/genealogy-skills/releases/tag/v0.3.4) ·
 [Report an issue](https://github.com/ilya-yarats/genealogy-skills/issues)
 
 The 0.3.4 skill runtime is pinned to public source commit
 [`f095c56`](https://github.com/ilya-yarats/genealogy-skills/commit/f095c56cb78b09a28beb98ee0ac14e054eb7325c).
-These prepared archives also include later documentation and packaging work;
-their delivery metadata identifies the exact committed source revision. Preparing
-them does not create a GitHub tag, release or directory listing.
+The published v0.3.4 archives include later documentation and packaging work from
+[`04ec7c0`](https://github.com/ilya-yarats/genealogy-skills/commit/04ec7c0cde6cc2df4a159271724561a0b5138761).
+Frozen preparation records retain their earlier local/proposed status fields;
+the release page records the subsequent publication. A GitHub release does not
+establish acceptance by an OpenAI or Anthropic directory.
 
 These are instruction folders for an AI agent, not a family-tree application.
-You can use any one of them on its own. No private project, database, account,
-API key or companion skill is required by the package. Your chosen agent may
-require its own account, tools or subscription.
+The package requires no private project, database, account or API key. Your
+chosen agent may require its own account, tools or subscription.
 
 ## Find your starting point
 
@@ -32,14 +39,38 @@ require its own account, tools or subscription.
 Choose by the work you want done now. An interview can produce the question for
 a later search; a search can produce candidates for review; a review can identify
 the next missing record. These are optional handoffs, not a required sequence.
-Each skill keeps its own instructions, references and license and works without
-installing the other two.
+Each skill works independently and includes its own instructions, references
+and license.
 
 The methods are region-independent; source selection depends on historical
 jurisdiction, language and available access. No regional archive database is included. Editorial instructions are in English; synthetic evaluations also preserve original
 Russian text. You may ask for an answer in your preferred language.
 Keep source quotations in their original form, with a clearly labeled translation
 when useful.
+
+For Soviet-era records, try asking the researcher “Which lists cover this
+village in 1932? Show the exact references, what the catalog searched and
+the first unread entry in each list.” The [research sheet](skills/genealogy-researcher/references/research-sheet.md#following-a-soviet-era-inventory)
+includes public starting points and an example of a title search that
+leaves a person's residence unresolved.
+
+### Optional public catalogs for Soviet-era Ukraine
+
+Choose the relevant record creator and period first. These routes were
+checked on 2026-12-12. Search coverage and access can change.
+
+- [TsDAVO finding aids](https://e-resource.tsdavo.gov.ua/) have separate
+  indexes. In [fond 1](https://e-resource.tsdavo.gov.ua/fonds/1/) compare
+  [inventory 2](https://e-resource.tsdavo.gov.ua/inventories/1/) with
+  [supplement 2 дод.](https://e-resource.tsdavo.gov.ua/inventories/13/).
+  Copy the label shown on the page rather than the number in the URL.
+- [Poltava regional archive](https://e-resource.poltava.archives.gov.ua/)
+  has distinct general, digitized-file and fond-number searches.
+  [Fond р-1792, inventory 3](https://e-resource.poltava.archives.gov.ua/inventories/10567/?Page=10)
+  is a municipal example covering 1923–1931.
+- [Zaporizhzhia regional archive, Р-1378, inventory 1](https://archivzp.gov.ua/images/opisi/Fr1378op1.PDF#page=69)
+  illustrates why counts and file numbers can differ. See PDF pages 5
+  and 68–69. Direct access may vary by client.
 
 ## What makes this a family
 
@@ -80,13 +111,21 @@ skill does not grant access to a family archive or permission to update a tree.
 
 ## Install standalone skill folders
 
-This section describes standalone folders. If you received
-`genealogy-skills-0.3.4-openai.zip` or `genealogy-skills-0.3.4-anthropic.zip`, use
+This section describes standalone folders. If you received an OpenAI or
+Anthropic plugin ZIP, use
 that archive's README for the plugin route and namespaced commands instead.
 The native checks below exercised plugin loading, rather than the standalone
 copy commands in this section. Avoid loading both copies of a skill at once.
 
-Download the
+For **0.3.6**, select the `codex/genealogy-skills-0.3.6` review branch
+and choose **Code → Download ZIP**, or clone it into a new directory.
+
+```sh
+git clone --branch codex/genealogy-skills-0.3.6 --single-branch https://github.com/ilya-yarats/genealogy-skills.git genealogy-skills-0.3.6
+```
+
+Check the version at the top of the downloaded README before copying files.
+For the **default branch**, download the
 [main branch as a ZIP](https://github.com/ilya-yarats/genealogy-skills/archive/refs/heads/main.zip)
 or clone the repository:
 
@@ -94,11 +133,11 @@ or clone the repository:
 git clone --branch main --single-branch https://github.com/ilya-yarats/genealogy-skills.git
 ```
 
-Open the extracted folder or cloned `genealogy-skills` directory. Downloading or
-cloning does not install the skills. A locally supplied versioned release ZIP
-uses the same `skills/` layout. Prepared local archives are not downloadable
-GitHub releases; published releases, when available, appear under
-[release downloads](https://github.com/ilya-yarats/genealogy-skills/releases).
+Open the extracted folder or cloned directory. Downloading or
+cloning does not install the skills. The published
+[v0.3.4 consumer ZIP](https://github.com/ilya-yarats/genealogy-skills/releases/download/v0.3.4/genealogy-skills-0.3.4.zip)
+uses the same `skills/` layout and has its own checksums. The source checkout and
+consumer ZIP have different inventories and verification commands, described below.
 Each folder under `skills/` is a complete installable skill. Copy the
 **whole selected skill folder**, including `references/`, `agents/` and `LICENSE`.
 Do not copy just `SKILL.md` or install the collection's top-level folder as one skill.
@@ -213,8 +252,12 @@ The package check verifies its manifest, file set, local links, licenses and
 all six example JSON files. The handoff validator can also check your own JSON file. A PASS
 checks structure and integrity, not historical truth, model quality or permission
 to import. An empty `coverage` list remains valid in v1; a nonempty list also does
-not prove completeness against the input. Version 0.3.4 rejects invalid typed
-references and missing participants in documented binary relationships. If an old
+not prove completeness against the input. The validator also rejects
+identical citations repeated within one claim, references to uninspected or
+unavailable sources as evidence, and self-links for listed binary relationships.
+Keep an unseen original as a lead and cite the account actually read. Preserve
+impossible dates as attributed text and flag them for review. The validator
+does not infer calendar validity, independence or identity. If an old
 handoff now fails, correct its source-backed links or preserve an unresolved
 kinship mention as a lead; do not invent a participant to obtain PASS. Checksums detect changes; they are not a signed authenticity guarantee.
 
@@ -240,13 +283,17 @@ build check creates two builds of each profile, verifies the actual ZIPs and
 extractions, and compares runtime files and repeated bytes:
 
 ```sh
-python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.4
+python3 -B tools/check_genealogy_plugin_builds.py --output-dir ../genealogy-plugin-check-0.3.6
 ```
 
 Use a new output directory outside the checkout so generated files do not enter
 the strict source inventory. This check does not load or install a plugin, call
 a model or use the network. See the contribution rules for individual ZIP build
-commands. The source templates are not plugin installations.
+commands. Repeated-byte comparison applies within the same build environment;
+identical compressed ZIP bytes across operating systems or Python/zlib versions
+are not guaranteed. The 0.3.4 release CI ran the same 44-test suite in each of three
+environments, rather than 132 distinct test cases. The source templates are not
+plugin installations.
 
 ## Compatibility and limits
 
@@ -254,6 +301,7 @@ The folders use the [Agent Skills format](https://agentskills.io/specification).
 `agents/openai.yaml` adds Codex UI metadata; the core workflow is in `SKILL.md`
 and local references. No host-specific tool name is required by the workflow.
 
+The following results describe 0.3.4. They do not certify 0.3.6.
 Version 0.3.4 includes a focused participant-attribution rule and
 [eight paired synthetic cases](evals/README.md), with first-output copies,
 declared path-only redactions, separate rubrics and recorded limitations. Earlier
@@ -269,7 +317,7 @@ archive access:
 | Client and tested route | Native loading | Explicit model calls |
 |---|---|---|
 | Codex CLI 0.166.0, temporary local marketplace and plugin installation | Exactly three plugin skills in the test catalog | Three first responses completed; all JSONs validate and all 21 independent content/scope criteria pass |
-| Claude Code 2.1.206, session-only `--plugin-dir` | All three plugin skills and slash commands registered | Not verified: the attempted call stopped at authentication; the test account lacked an eligible subscription |
+| Claude Code 2.1.206, session-only `--plugin-dir` | All three plugin skills and slash commands registered | The call stopped at authentication. No response was verified. |
 
 Codex was configured for `gpt-6.1-sol` with low reasoning effort; its event JSON
 did not independently report the server-side model identity. The interview call
@@ -279,9 +327,20 @@ review calls had no such warning and read both references. First responses were
 preserved without repair or retry. These observations apply to three bounded
 cases, not a reliability percentage or proof of historical accuracy.
 
-This packaging work updates documentation and build/verification support; it does
-not repeat native installation or model calls. Its runtime remains byte-identical
-to the tested core. Automatic skill selection, ChatGPT GUI/Cowork, other hosts,
+On 2026-11-09, the published v0.3.4 OpenAI ZIP from source `04ec7c0` was downloaded
+and installed in a fresh temporary Codex CLI 0.166.0 profile. All 28 installed
+files matched the released ZIP before and after three explicit calls. The three
+first responses pass the handoff validator and all 18 independent content/scope
+checks. The interview again warned about inline truncation and then read its full
+installed SKILL and both references successfully. These repeat the same three
+synthetic inputs, rather than adding three distinct benchmark cases. A research
+coverage item labels a lower-priority alternative `excluded`; the assessor records
+that wording as a non-blocking ambiguity, not a repaired output.
+
+The temporary test environment was removed. Working skill fingerprints
+remained unchanged. Final Anthropic-asset
+checks and successful Claude model responses remain pending. Automatic skill
+selection, ChatGPT GUI/Cowork, other hosts,
 live research and improvement over the same model without skills remain
 unverified. The standalone installation table describes host conventions, not
 an execution result for the copy commands.
@@ -320,4 +379,4 @@ in [evals](evals/README.md). Earlier evaluation responses, including failures, r
 source project. The concise English examples are labeled editorial adaptations,
 not replacement test answers. This collection excludes the mixed source
 repository's Git history, unrelated skills, private files and historical archive
-excerpts. Preparing these archives does not itself publish or install them.
+excerpts. Downloading, extracting or verifying a release does not install it.

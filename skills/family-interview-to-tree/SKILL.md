@@ -120,6 +120,16 @@ already accepted by the owner.
 
 For a continuation, read the supplied previous result. Preserve IDs, add new
 locators to information already represented and list new proposals and corrections.
+On replay, compare the source version, speaker, passage, participant, role
+and assertion. Reuse the person, claim and citation for an already represented
+fact. Recover a missed fact from the same passage as a separate proposal and
+flag the earlier omission. For example, a birth year already on file does not
+cover an unrecorded uncle relationship in the same line. A new retelling may
+add a locator without adding independent support. Keep conflicting speakers
+separate. A changed transcript needs both readings and their provenance.
+Keep impossible dates as reported, flag the problem and ask which record or
+wording would resolve it. Preserve each fact's own qualification when carrying
+it forward, even if the totals of people and claims are unchanged.
 If the earlier result is unavailable, state the limit on duplicate checking;
 do not claim to have reconciled it. Do not ask again for information already supplied.
 

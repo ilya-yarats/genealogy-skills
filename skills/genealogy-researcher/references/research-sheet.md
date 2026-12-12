@@ -25,6 +25,63 @@ These are record-type suggestions, not claims that a particular archive holds th
 | Military history | Service records, orders, lists, personal papers | Unit, period, enlistment location; original contents separately from an index |
 | Death/burial | Civil records, cemetery registers, inscriptions, notices | Which date refers to which event and who recorded it |
 
+## Inventory and variant checks
+
+1. Keep the spelling on the record beside each search form. Vary one feature
+   at a time (script, inflection, patronymic, OCR or place name). For example,
+   searching Ivan after seeing Iwan tests spelling only. Match the settlement
+   to its district, parish or registering authority **at the event date**.
+   Record competing localities and the clue that would separate them.
+2. Navigate from archive and record creator to collection/fond, inventory/opis,
+   file/delo, folio and side, entry and image. Copy the displayed reference
+   including prefixes, suffixes and supplement labels. Store the portal URL
+   separately. Its numeric ID may differ from the printed number. Capture
+   both old and new call numbers when a finding aid documents renumbering.
+   Count a result group, a file description and a readable entry separately.
+3. Check actual months, localities, record types and missing leaves. A file
+   labeled 1907 may cover only April. Record inspected ranges and gaps. If a
+   correction note disputes a heading, cite both and check the dated entries.
+   A catalog correction alone does not identify a person.
+4. For a Soviet loss report, distinguish the person index, individual line,
+   report cover and later additions. Compare unit, recruitment office and
+   relative or address. Separate the event from compilation and notification.
+   For a household or revision list, find the column's reference year before
+   deriving a birth range from an age. Never default to the cover year.
+5. A closed original stays a separate lead. Cite the available description
+   only for what it states. Name the exact missing image or alternative
+   register and what it would settle. Do not assume access, request a copy
+   or transmit personal details without authorization.
+
+### Following a Soviet-era inventory
+
+Read the series list, introduction and closing count. Match the creator,
+years and function before selecting relevant parallel or supplemental lists.
+Keep a separate cursor for each. File 8 in two lists stays distinct unless
+a cross-reference identifies the same unit. Even then, keep both locators.
+
+Check what the total counts (files, volumes or entries) and which section it
+covers. Never infer the last file number from the count alone. Follow the
+listed order through inserts and gaps. Preserve any withdrawal or transfer
+note literally, follow a stated destination and leave an unexplained gap open.
+Do not infer destruction. Resume at the first relevant unread entry in the
+correct list, including any letter, and retain other outstanding ranges.
+
+Use separate search rows when the scope changes. For example, a completed
+title query can yield `no-match-in-scope` for the surname. A second lookup
+by village council and year can yield `found` for a household book description.
+With no pages inspected, the resident remains unconfirmed. Record a future
+page check as `planned` / `not-run` and an actual denial as `access-blocked`.
+
+Examples from public finding aids checked on 2026-12-12. Select by historical
+jurisdiction and verify current coverage before relying on a route.
+
+- Ukraine's central government archive (TsDAVO), fond 1, lists inventories
+  `2` and `2 дод.` separately for overlapping years.
+- The Poltava regional archive offers general, digitized-file and fond-number
+  searches. Check which mode was active before carrying a zero into the log.
+- Zaporizhzhia regional archive, fond Р-1378, inventory 1, PDF pages 5 and
+  68–69, lists 238 files with numbering through 569, including lettered entries.
+
 ## Search log
 
 | ID | Source and collection | Query/range and filters | Date | Material read | Result | Resume at |

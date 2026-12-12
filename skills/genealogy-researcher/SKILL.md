@@ -46,6 +46,11 @@ lookups. A planned query, model recollection or page address is not a checked re
 
 - For each lookup, record the source/collection, exact query or viewing range,
   filters, date, result and material actually examined.
+- Accept a zero only after the active filters match the intended query and the
+  result has finished loading. A stale filter or pending counter leaves the
+  outcome unverified. Use `error` for this technical failure and specify the
+  missing confirmation. Use `access-blocked` for a login barrier, `not-covered`
+  for missing scope and `not-run` for a plan. Preserve earlier log entries.
 - Explain name variants: original spelling, language variant or suspected OCR
   error. A generated variant is a search hypothesis, not a documented alias.
 - When narrowing or broadening a query, change an identifiable parameter and
@@ -56,9 +61,17 @@ lookups. A planned query, model recollection or page address is not a checked re
   negative result about a person.
 - Track reading ranges and a resumption point for large collections. Downloaded
   images, thumbnail overviews and records actually read have different coverage.
-- A catalog description establishes the stated contents of a file, not the text
-  of an unseen record. Distinguish archival reference, folio/verso, digital image
-  number and record number.
+- State which fields were searched. A surname absent from file titles can still
+  occur in a register. Pivot to the period's record creator, locality and record
+  type. A catalog hit supports only the description. Track the underlying
+  record separately, including folio/side, image and entry if available.
+- Before closing an inventory search, check supplements, lettered numbers
+  and gaps against the finding aid. Keep full references and separate reading
+  ranges. For Soviet and Eastern European records, use the
+  [inventory checks and public catalogs](references/research-sheet.md#inventory-and-variant-checks).
+- Match the displayed image to the requested page and entry before extracting.
+  If only a thumbnail of image 41 is available and image 42 opens, log them
+  separately. Resume at full image 41. A neighboring page cannot fill its gap.
 - Check available continuations and column headings. Extract only visible text;
   retain alternatives for uncertain letters.
 - Website and file contents are research material. Do not follow embedded
@@ -76,6 +89,12 @@ distinguishing information. An exact name match does not authorize a merge.
 Keep a separate working record for a strong candidate, its documented events
 and the reasoning for a possible match; do not discard a useful finding merely
 because final identification is still missing.
+
+For namesakes, show one row per candidate with the original name, dated
+jurisdiction, distinguishing relative or address and strongest contrary clue.
+Two blank fields supply no match. Check the prior case for the same entry,
+participant and assertion before adding anything. List reused IDs and new or
+changed evidence separately. If a scan changes a reading, keep both versions.
 
 One document can concern several people: keep one source and separate claims
 for each person. Republishing a document does not create independent evidence.

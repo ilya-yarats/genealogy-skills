@@ -64,11 +64,14 @@ def validate(data):
                 seen.add(ident)
                 ids[key].add(ident)
 
+    unseen_sources = set()
     for row in arrays["sources"]:
         if not fields(row, ["title", "kind", "access", "locator", "notes"], "source"):
             continue
         require(row.get("kind") in {"document", "index", "interview", "photo", "tree", "catalog", "other"}, "source.kind: invalid")
         require(row.get("access") in {"read", "partial", "metadata-only", "unavailable", "not-inspected"}, "source.access: invalid")
+        if text(row.get("id")) and row["access"] in {"unavailable", "not-inspected"}:
+            unseen_sources.add(row["id"])
         # A URL can identify supplied material without a new external access.
         if "accessed_at" in row:
             require(text(row["accessed_at"]), "source.accessed_at: expected nonempty string")
@@ -83,6 +86,7 @@ def validate(data):
         require(related is None or (text(related) and related in ids["people"]), "claim.related_person_id: dangling reference")
         if row["predicate"] in BINARY_RELATION_PREDICATES:
             require(related is not None, "claim.related_person_id: required for binary relationship")
+            require(related != row["person_id"], "claim.related_person_id: binary relationship requires two distinct people")
         value = row.get("value")
         require(text(value) or isinstance(value, dict), "claim.value: expected text or object")
         if isinstance(value, dict):
@@ -102,9 +106,15 @@ def validate(data):
         require(row.get("review") == "proposed", "claim.review: only proposals are supported")
         refs = row.get("source_refs")
         require(isinstance(refs, list) and bool(refs), "claim.source_refs: evidence reference required")
+        citations = set()
         for ref in refs if isinstance(refs, list) else []:
             if fields(ref, ["source_id", "locator"], "source_ref"):
                 require(ref.get("source_id") in ids["sources"], "source_ref.source_id: dangling reference")
+                require(ref["source_id"] not in unseen_sources, "source_ref.source_id: source was not inspected")
+                # Compare the whole JSON object, including optional excerpts and extensions.
+                citation = json.dumps(ref, sort_keys=True)
+                require(citation not in citations, "claim.source_refs: repeated identical citation")
+                citations.add(citation)
     for row in arrays["hypotheses"]:
         if not fields(row, ["question", "dependence", "conclusion", "resolving_evidence"], "hypothesis"):
             continue

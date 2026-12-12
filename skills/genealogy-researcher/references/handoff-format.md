@@ -86,6 +86,14 @@ An unnamed position's number is bookkeeping, not birth order.
   its inputs and show the calculation; for a hypothesis, give grounds and a caveat.
 - An empty source field does not mean "did not happen." Do not average readings.
 
+Within one claim, cite each identical reference object once. Distinct locators
+and distinct excerpts can matter. A repeated reference in a different claim
+is valid. Cite material actually examined: a source marked `unavailable` or
+`not-inspected` cannot be a `source_refs` entry. Instead, cite the account or
+catalog actually read, and retain the unseen object's ID in `value.source_id`
+or as a lead. Metadata supports only what the metadata states. If an old result
+fails these checks, preserve it separately and explain any new interpretation.
+
 ### Typed value references and binary relationships
 
 The following optional fields have reference semantics at the immediate
@@ -112,7 +120,9 @@ These exact predicates describe binary relationships and require a non-null
 - `sibling_of`, `brother_of`, `sister_of`, `spouse_of`, `grandparent_of`,
   `grandmother_of`, `grandfather_of`, `cousin_of`, `stepfather_of`, `stepmother_of`.
 
-Explain direction and the reported type of kinship in `notes`; these predicates
+The two person IDs for these binary relationships must differ. A repeated ID
+is not a way to encode an unknown relative. Explain direction and the reported
+type of kinship in `notes`; these predicates
 do not by themselves establish biological kinship. A shared group such as
 `shared_parent_group` can instead use the typed arrays without claiming a
 single binary relationship. Other predicate names remain allowed; they are

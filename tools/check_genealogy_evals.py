@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path, PureWindowsPath
-import re
 import sys
 
 if __name__ == "__main__":
@@ -20,6 +19,19 @@ except ImportError:
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+# SHA-256 of the five path -> SHA-256 entries, checked against the public
+# 0.3.3 and 0.3.4 trees. Never rebind a saved run to today's instructions.
+HISTORICAL_INTERVIEWS = {
+    "baseline": ("0.3.3", "78b2725696fd18e07d820000c10d0cf96651a999524fee70561131c126ec43d4"),
+    "candidate": ("0.3.4-candidate", "9b26942e6be12c4fb8bab4760498248a6b13605db22e6c6cf4bd66fe7c1188cb"),
+}
+CURRENT_INTERVIEW = "1d4008bc947e9e512a250813c499fbe86117a1936e174f1dbc655de709c5851d"
+
+
+def runtime_digest(hashes):
+    return digest(json.dumps(hashes, sort_keys=True).encode("utf-8"))
 
 
 def read_member(root, name):
@@ -47,6 +59,8 @@ def verify(root):
         expected = {(variant, case) for variant in ("baseline", "candidate") for case in EVAL_CASES}
         observed = set()
         runtime_files = {"skills/family-interview-to-tree/" + name for name in COMMON}
+        if runtime_digest({name: digest(read_member(root, name)) for name in runtime_files}) != CURRENT_INTERVIEW:
+            errors.append("current interview runtime checksum mismatch")
         for run in runs["runs"]:
             key = (run["variant"], run["case_id"])
             if key in observed:
@@ -68,11 +82,9 @@ def verify(root):
                 errors.append(f"{key}: structural outcome differs from preserved record")
             if set(run["skill_files_sha256"]) != runtime_files:
                 errors.append(f"{key}: runtime file inventory mismatch")
-            for name, checksum in run["skill_files_sha256"].items():
-                if not isinstance(checksum, str) or not re.fullmatch(r"[0-9a-f]{64}", checksum):
-                    errors.append(f"{key}: invalid runtime checksum")
-                if run["variant"] == "candidate" and digest(read_member(root, name)) != checksum:
-                    errors.append(f"{key}: candidate runtime checksum mismatch")
+            identity = (run["collection_version"], runtime_digest(run["skill_files_sha256"]))
+            if identity != HISTORICAL_INTERVIEWS.get(run["variant"]):
+                errors.append(f"{key}: historical version or runtime checksum mismatch")
         if observed != expected:
             errors.append("evaluation inventory mismatch")
         grades = [(row["variant"], row["case_id"]) for row in assessment["assessments"]]

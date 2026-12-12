@@ -24,8 +24,11 @@ records original/public hashes, the transform and occurrence count; no semantic
 repair was made. Blind assessors reviewed the unchanged private deliveries. Baseline runtime
 bytes match the public 0.3.3 source at
 [1efd6839](https://github.com/ilya-yarats/genealogy-skills/tree/1efd6839e07076660799df3f8168a82b3f2cb8eb/skills/family-interview-to-tree).
-Candidate runtime hashes match this package's standalone interview skill. The
-baseline can be obtained at that pinned revision; its hashes remain in the index.
+The original candidate corresponds to the interview skill in
+[0.3.4](https://github.com/ilya-yarats/genealogy-skills/tree/04ec7c0cde6cc2df4a159271724561a0b5138761/skills/family-interview-to-tree).
+In the frozen index, “delivered skill” refers to that historical version.
+The checker pins both historical file-hash maps and independently checks the
+current interview files. It does not replay the old tests against 0.3.6.
 The optional handoff contract stays v1; these run IDs describe experiments, not a
 new required case-store schema.
 

@@ -77,6 +77,10 @@ not reject them merely for lacking an official document.
 - Keep candidates separate. Compare names and spellings, places, chronology,
   ages, households, relatives and roles. Explain the distinguishing value of
   matches; a name alone does not justify a merge.
+- For namesakes, test each proposed link against the strongest incompatible
+  detail. Two missing relatives or blank addresses provide no agreement. If
+  identity is open, keep each event with its source-bound candidate and name
+  the observation that would separate the candidates.
 - Do not turn transliteration or a similar place name into established identity.
   Preserve original spelling and label normalization as provisional.
 - Distinguish birth from baptism, death from burial and recording from event
@@ -88,6 +92,20 @@ not reject them merely for lacking an official document.
 - Show conflicting values with their own locators. Do not average them, decide
   by a majority of copies or use model-confidence percentages as evidence.
   Several derivative publications may repeat one underlying statement.
+- Test dates against the stated calendar, column heading and chronology. Keep
+  an impossible date verbatim as a disputed reading, never as a normalized
+  event. Show any proposed correction separately with its grounds. Distinguish
+  an inventory correction, an entry and a later copy. For an age, establish
+  the reference date before calculating a range.
+- Trace each assertion to its earliest identifiable source. A mirror, later
+  shelfmark or re-indexing may lead to the same entry. Compare the creator,
+  record series, file, entry and participant role before grouping it. Preserve
+  distinct documents with similar titles and mark unknown dependence. When
+  an input changes, identify which conclusions actually need reconsideration.
+- Trace the locator too. An index line number does not identify a register
+  entry or file without a cross-reference. If that link is missing, first
+  obtain the index key or full citation. Make any proposed lookup conditional
+  on confirming the collection and entry, including after renumbering.
 - Mark observations, calculations and inferences separately. Kinship inferred
   from proximity, household membership or age needs explicit assumptions and
   consideration of alternatives.

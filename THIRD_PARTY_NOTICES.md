@@ -23,7 +23,3 @@ The GitHub source export references pinned versions of
 Their implementations are not bundled or relicensed here; GitHub retrieves them
 under their own terms when the workflow runs. Preparing the workflow locally
 does not execute or install those actions.
-
-The organization of the installation/use README was informed by the public
-[ex-USSR Kinship Research README](https://github.com/DenisSergeevitch/ex-ussr-kinship-research).
-No code, instructions, assets or examples from that project are included here.

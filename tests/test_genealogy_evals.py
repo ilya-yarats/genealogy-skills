@@ -44,6 +44,22 @@ class EvaluationEvidence(unittest.TestCase):
                     expected = "runtime checksum"
                 self.assertTrue(any(expected in e for e in evaluations.verify(root)))
 
+    def test_historical_runs_cannot_be_relabelled_or_rebound_to_current_files(self):
+        for variant in ("baseline", "candidate"):
+            for defect in ("version", "runtime"):
+                with self.subTest(variant=variant, defect=defect), tempfile.TemporaryDirectory() as directory:
+                    root = self.stage(directory)
+                    path = root / "evals/RUNS.json"
+                    data = json.loads(path.read_bytes())
+                    row = next(r for r in data["runs"] if r["variant"] == variant)
+                    if defect == "version":
+                        row["collection_version"] = "0.3.5"
+                    else:
+                        name = "skills/family-interview-to-tree/SKILL.md"
+                        row["skill_files_sha256"][name] = evaluations.digest((root / name).read_bytes())
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    self.assertTrue(any("historical version" in e for e in evaluations.verify(root)))
+
     def test_changed_rubric_cannot_reuse_a_previous_grade(self):
         with tempfile.TemporaryDirectory() as directory:
             root = self.stage(directory)

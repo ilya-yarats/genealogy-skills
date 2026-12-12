@@ -94,6 +94,57 @@ class HandoffReferenceValidation(unittest.TestCase):
         data["claims"][0]["value"] = {"source_id": "S2"}
         self.assert_validation(data, [])
 
+    def test_unseen_original_is_a_lead_not_a_citation_even_beside_a_valid_ref(self):
+        for access in ("unavailable", "not-inspected"):
+            with self.subTest(access=access):
+                data = sample()
+                data["sources"].append(dict(data["sources"][0], id="S2", kind="document",
+                                            access=access, notes="Only the account was supplied."))
+                claim = data["claims"][0]
+                claim["value"] = {"source_id": "S2"}
+                self.assert_validation(data, [])
+                claim["source_refs"].append({"source_id": "S2", "locator": "entry 9"})
+                self.assert_validation(data, ["source_ref.source_id: source was not inspected"])
+
+    def test_catalog_metadata_can_support_a_description_of_an_unseen_file(self):
+        data = sample()
+        data["sources"][0].update(kind="catalog", access="metadata-only")
+        data["claims"][0].update(predicate="catalog_mention", value="Listed in the inventory",
+                                 notes="Description only. The entry has not been seen.")
+        self.assert_validation(data, [])
+
+    def test_exact_replay_is_rejected_but_different_evidence_is_preserved(self):
+        data = sample()
+        claim = data["claims"][0]
+        refs = claim["source_refs"]
+        refs.append({"locator": "line 2", "source_id": "S1"})
+        refs.append({"locator": "line 2", "source_id": "S1", "excerpt": "another detail"})
+        data["claims"].append(dict(copy.deepcopy(claim), id="C2", person_id="P2"))
+        self.assert_validation(data, [])
+        refs.append({"locator": "line 1", "source_id": "S1"})
+        self.assert_validation(data, ["claim.source_refs: repeated identical citation"])
+
+    def test_namesakes_are_distinct_but_a_self_relationship_is_invalid(self):
+        data = sample()
+        for person in data["people"]:
+            person["label"] = "Example Vale"
+        claim = data["claims"][0]
+        claim.update(predicate="parent_of", related_person_id="P2")
+        self.assert_validation(data, [])
+        claim["related_person_id"] = "P1"
+        self.assert_validation(data, ["claim.related_person_id: binary relationship requires two distinct people"])
+
+    def test_conflicting_dates_stay_as_reported_even_when_one_is_impossible(self):
+        data = sample()
+        claim = data["claims"][0]
+        claim.update(predicate="birth", value="31 April 1902", support="conflicting",
+                     notes="Impossible date as reported. Do not silently correct it.")
+        data["claims"].append(dict(claim, id="C2", value="1903", notes="Other speaker, year only.",
+                                   source_refs=[{"source_id": "S1", "locator": "line 3"}]))
+        data["coverage"][0].update(disposition="conflict", target_ids=["C1", "C2"],
+                                    reason="Neither reading replaces the other.")
+        self.assert_validation(data, [])
+
     def test_every_claim_is_checked_without_mutation(self):
         data = sample()
         second = copy.deepcopy(data["claims"][0])
